@@ -1,0 +1,29 @@
+# Xu ly du lieu
+pandas
+numpy
+openpyxl
+tqdm
+
+# Thu thap du lieu
+requests
+beautifulsoup4
+
+# Tieng Viet
+underthesea
+
+# Hoc may
+scikit-learn
+joblib
+
+# Hoc sau va PhoBERT
+torch
+transformers
+
+# Truc quan hoa
+matplotlib
+seaborn
+wordcloud
+
+# Notebook va ung dung
+ipykernel
+streamlit

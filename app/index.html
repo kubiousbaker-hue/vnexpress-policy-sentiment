@@ -1,0 +1,1238 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phân tích cảm xúc · Bình luận VnExpress</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%239f244b'/%3E%3Cpath d='M8 11v10m8-15v18m8-11v7' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<style>
+:root{--ink:#17273b;--muted:#627184;--line:#e1e6ec;--soft:#f6f8fb;--accent:#9d2047;
+ --tint:#fbf0f4;--teal:#0a8278;--blue:#436b9b;--rose:#d46972;--shadow:0 2px 4px #1d2b4104}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:#f5f7fa;color:var(--ink);
+ font-size:14px;line-height:1.5;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-.8px;line-height:1.28}
+h2{font-size:18px;letter-spacing:-.25px}h3{font-size:15px}
+button,input,select,textarea,a{font:inherit;color:inherit}
+button,a.btn,select{cursor:pointer}
+a{color:var(--accent);text-underline-offset:3px}
+button,a:where(.btn){background:none;border:none;padding:0;white-space:nowrap}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #a5bbd7;outline-offset:3px}
+svg{width:18px;height:18px;flex:none;vertical-align:middle;stroke:currentColor;stroke-width:1.7;
+ fill:none;stroke-linecap:round;stroke-linejoin:round}
+.wrap{width:min(1192px,93%);margin:auto}
+.row,.spread,.btn,.brand,.tab,.status,.tabs,.link,.name,.tag,.file-icon,.legend span{
+ display:flex;align-items:center;gap:9px}
+.spread{justify-content:space-between}
+header{background:white;border-bottom:1px solid var(--line)}
+header .wrap{height:68px}
+.brand{font-size:18px;font-weight:700;gap:11px;letter-spacing:-.5px}
+.brand b{color:var(--accent);font-family:Georgia,serif;font-size:23px;letter-spacing:-1px}
+.brand small{font-size:11px;letter-spacing:1px;background:#eff2f6;border-radius:5px;
+ color:#50627b;padding:3px 6px}
+.brand svg{height:35px;width:35px}
+.tabs{align-self:stretch;margin-right:auto;margin-left:5%;gap:30px}
+.tab{color:var(--muted);font-weight:600;position:relative;height:100%}
+.tab.on,.tab:hover,.link:hover{color:var(--accent)}
+.tab.on:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:3px;
+ border-radius:3px;background:var(--accent)}
+.status{font-size:13px;font-weight:500;color:var(--muted);gap:8px}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal)}
+.status .dot{box-shadow:0 0 0 4px #e2f3ed}
+.link{color:var(--muted);font-size:13px;font-weight:600;gap:6px}
+header .link{border-left:1px solid var(--line);padding:2px 0 2px 20px;margin-left:13px}
+main.wrap{padding:29px 0 0}
+.lead{margin-bottom:20px;gap:15px}
+.lead p{margin-top:5px}
+.muted,.lead p,.sub{color:var(--muted)}
+.sub{font-size:13px}
+.btn,select,input[type=search],textarea{background:white;border:1px solid #d9dfe7;border-radius:9px}
+.btn{font-size:14px;padding:10px 16px;min-height:41px;justify-content:center;
+ font-weight:600;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);line-height:1.35}
+.btn:hover{background:#f6f7fa;border-color:#becbd9}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+.btn.primary:hover{background:#80183b}
+.btn.soft{color:var(--accent);background:var(--tint);box-shadow:none;border-color:transparent}
+.box{border:1px solid var(--line);border-radius:15px;background:white;
+ box-shadow:var(--shadow);min-width:0;overflow:hidden}
+.file{padding:17px 21px;margin-bottom:20px;gap:13px;flex-wrap:wrap}
+.file.drag{outline:2px dashed var(--accent);outline-offset:3px;background:#fff8fb}
+.file-icon{width:43px;height:48px;background:#e6f5ef;color:#137761;border-radius:10px;
+ justify-content:center;flex-direction:column;gap:0;flex-shrink:0}
+.file-icon svg{height:22px;width:22px}
+.file-icon b{font-size:10px;line-height:1.2}
+.fileinfo{margin-right:auto;max-width:100%;min-width:90px;flex:1}
+.filename{font-size:16px;font-weight:650;max-width:400px;white-space:nowrap;overflow:hidden;
+ text-overflow:ellipsis}
+.actions{flex-wrap:wrap}
+.actions .link{padding:9px}
+.pill{padding:3px 9px;border-radius:6px;color:var(--teal);background:#e6f6f2;font-size:12px;
+ font-weight:600;white-space:nowrap}
+.strip{display:flex;align-items:center;gap:10px;padding:12px 15px;border-radius:10px;
+ margin-bottom:15px;background:#fdf4e5;color:#754e13}
+.strip.error{background:#fdeef0;color:#a01c3d}
+.strip.busy{background:#e8f1fb;color:#315681}
+.spin{width:17px;height:17px;border:2px solid #c6d9ed;border-top-color:#315681;border-radius:50%;
+ animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.grid{display:grid;gap:19px;grid-template-columns:minmax(0,2.25fr) minmax(290px,1fr)}
+.heading{padding:18px 21px 15px;gap:12px}
+.heading .sub{margin-top:3px}
+.scroller{overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:right;font-size:14px;white-space:nowrap}
+th,td{padding:13px 12px;border-bottom:1px solid #edf0f3}
+th{color:var(--muted);font-size:12px;background:#f8f9fb;font-weight:600;padding-top:10px;padding-bottom:10px}
+th:first-child,td:first-child{text-align:left;padding-left:21px}
+th:last-child,td:last-child{padding-right:21px}
+tr:last-child td{border-bottom:none}
+#comparison tbody tr{cursor:pointer}
+#comparison td{height:52px}
+#comparison tbody tr:hover{background:#f8f9fc}
+#comparison tbody tr.current{background:#fcf3f6;box-shadow:inset 3px 0 var(--accent)}
+.name{font-weight:600;gap:9px}
+.name button{font-weight:600;white-space:normal;text-align:left}
+.tag{font-size:11px;font-weight:650;gap:3px;color:var(--accent);padding:3px 7px;
+ background:#f6dfe8;border-radius:6px}
+.tag svg{height:13px;width:13px;fill:currentColor;stroke-width:1}
+.model-dot{width:27px;height:27px;display:inline-grid;place-items:center;border-radius:7px;
+ background:var(--tint);color:var(--accent);flex:none}
+.model-dot svg{height:17px;width:17px}
+.c1{color:#3d65a7;background:#eaf0fd}
+.c2{color:#09786b;background:#e3f5ee}
+.c3{color:#84578a;background:#f2ebf8}
+.strong{font-weight:700}
+.val{color:#536780;border-right:1px solid var(--line)}
+tfoot td{color:var(--muted)}
+.note{font-size:13px;padding:13px 20px;border-top:1px solid var(--line);
+ color:#536478;display:flex;gap:8px;align-items:flex-start}
+.note svg{color:var(--accent);height:17px;width:17px;margin-top:1px}
+.smallmetric{display:inline-flex;align-items:center;justify-content:end;gap:9px;font-weight:650}
+.track{width:53px;height:6px;border-radius:4px;background:#e7edf3;display:inline-block;overflow:hidden}
+.track span{display:block;border-radius:inherit;height:100%;background:#6583a7}
+.current .track span{background:var(--accent)}
+#summary{display:flex;flex-direction:column}
+#summary h2{font-size:17px}
+#summary .heading{padding-bottom:4px}
+select,input[type=search]{padding:8px 12px;font-size:13px;height:38px}
+select{padding-right:5px;max-width:100%}
+#model{font-weight:600;max-width:48%}
+.gauge-wrap{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;padding:10px 20px 21px}
+.gauge{display:grid;place-items:center;border-radius:50%;height:171px;width:171px;
+ margin:0 auto 18px;position:relative}
+.inside{position:absolute;inset:18px;background:white;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;border-radius:50%}
+.inside strong{font-size:28px;letter-spacing:-1px}
+.legend{display:flex;justify-content:center;gap:24px}
+.legend span{color:var(--muted);font-size:14px;gap:6px}
+.legend b{color:var(--ink);font-size:16px}
+.section{margin:25px 0 13px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.section>h2{font-size:20px}
+.model-label{color:var(--accent);font-size:13px;border-left:1px solid #d1d6de;padding-left:12px;font-weight:650}
+.detail-grid{grid-template-columns:1.04fr 1fr}
+.classname{display:flex;align-items:center;gap:8px;font-weight:600}
+.matrix{padding:0 21px 17px}
+.matrix-grid{display:grid;grid-template-columns:1.18fr repeat(3,1fr);gap:5px;text-align:center;align-items:center}
+.matrix-grid .axis{font-weight:600;font-size:12px;color:#56667c;padding:1px 2px 5px}
+.matrix-grid .side{text-align:left}
+.matrix-grid button{font-size:15px;height:42px;border-radius:6px;font-weight:600}
+.matrix-grid button:hover:not(:disabled),.matrix-grid button.selected{outline:2px solid var(--accent)}
+.matrix-grid button:disabled{opacity:1}
+#classTable td{height:53px}
+#comments{margin-top:20px}
+.tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#query{width:220px}
+#comments .heading{flex-wrap:wrap}
+#rows{font-size:13px;text-align:left;white-space:normal}
+#rows th:not(:nth-child(2)),#rows td:not(:nth-child(2)){white-space:nowrap;text-align:center;width:1%}
+#rows td{vertical-align:top;padding-top:15px;padding-bottom:15px}
+#rows .excerpt{white-space:pre-wrap;overflow-wrap:anywhere}
+#rows details{margin-top:4px;color:var(--muted)}
+#rows summary{cursor:pointer;font-size:12px}
+.chip{padding:4px 10px;display:inline-block;border-radius:16px;font-size:12px;
+ font-weight:600;white-space:nowrap;color:#a53649;background:#fcecf0}
+.chip.l1{background:#eef2fa;color:#47638c}.chip.l2{background:#e3f5ed;color:#127360}
+.ok{color:#0b7567}.bad{color:#b64051}
+.paging{padding:13px 20px;border-top:1px solid var(--line);flex-wrap:wrap}
+.paging .btn{padding:5px 10px;min-height:33px}
+#filterNote{padding:0 21px 14px;font-size:13px;color:var(--accent)}
+#filterNote button{text-decoration:underline;margin-left:9px;font-weight:600}
+.empty{text-align:center;padding:27px;color:var(--muted)}
+.single-grid{grid-template-columns:1fr 1fr;align-items:start}
+.panel{padding:22px}
+textarea{padding:15px;resize:vertical;width:100%;min-height:150px;margin-top:10px;display:block;
+ line-height:1.65}
+#formOne .spread{flex-wrap:wrap;gap:12px}
+#tryText{margin:15px 0;color:#7f354e;font-size:13px;white-space:normal;text-align:left}
+#singleState{padding:26px 10px 15px;text-align:center}
+#singleState svg{color:var(--teal);height:40px;width:40px;margin-bottom:10px}
+.singleRow{padding:12px 0;border-bottom:1px solid var(--line)}
+.singleRow:last-child{border:0}
+#prob{padding-top:14px}
+#prob .row{display:grid;grid-template-columns:90px auto 70px;margin:8px 0;font-size:13px}
+#prob .track{width:100%;height:8px}
+#prob b{text-align:right}
+#oneError{margin:14px 0 0}
+footer{font-size:12px;color:#697a90;padding:22px 0 30px;display:flex;align-items:center;gap:7px}
+footer svg{width:15px}
+dialog{width:min(540px,92vw);border:1px solid var(--line);border-radius:18px;
+ padding:24px;color:var(--ink);box-shadow:0 20px 60px #0b1b3e38}
+dialog::backdrop{background:#0d182c65}
+dialog p{margin:12px 0;line-height:1.6}
+dialog h3{margin-top:16px}
+code{font-family:Consolas,monospace;background:#f0f2f7;border-radius:4px;padding:1px 4px}
+dialog .btn{margin-top:18px}
+#notice{display:flex;gap:8px}
+.file>.sub{width:100%}
+@media (max-width:1080px){
+ .wrap{width:95%}
+ .grid:not(.single-grid){grid-template-columns:1fr}
+ .gauge-wrap{flex-direction:row;gap:26px;padding:5px 25px 18px}
+ .gauge{margin:0;width:128px;height:128px}
+ .inside{inset:13px}.inside strong{font-size:22px}
+ .tabs{margin-left:2%;gap:20px}
+ .detail-grid .box{width:100%}
+ header .link{margin-left:0;padding-left:12px}
+}
+@media (max-width:780px){
+ .wrap{width:93%}header .wrap{height:auto;flex-wrap:wrap;padding-top:12px}
+ .tabs{order:4;width:100%;height:46px;justify-content:center;gap:35px;margin:0!important}
+ .status{display:none}
+ .single-grid{grid-template-columns:1fr}
+ .fileinfo{min-width:calc(100% - 65px)}
+ .actions{width:100%}.actions .btn{flex:1}
+ .lead{align-items:flex-start;flex-wrap:wrap}.lead .btn{padding:7px 11px;font-size:13px}
+ h1{font-size:23px} h2{font-size:16px}main.wrap{padding-top:19px}
+ .heading,.file,.panel{padding:15px}.heading{flex-wrap:wrap}
+ .matrix{padding:0 12px 14px}
+ .legend{flex-direction:column;gap:7px}
+ .gauge-wrap{gap:15px;padding:10px 10px 20px}
+ th,td{padding:10px 9px}
+ td:first-child,th:first-child{padding-left:14px}
+ .track{display:none}
+ .tools{width:100%}#query{width:100%}
+ .actions .link{width:100%;padding:0}
+ #rows{min-width:630px}
+ .btn{padding:8px 12px}
+ .filename{max-width:185px}
+ .matrix-grid .axis{font-size:11px}
+ .brand b{font-size:20px}.brand svg{width:30px}
+}
+.legend.distribution{flex-direction:column;gap:3px}
+.legend.distribution b{margin-left:auto;padding-left:12px}
+#prob .track{display:inline-block}
+#rows .empty{text-align:center!important}
+.singleRow .name{flex-wrap:wrap}
+#rows details{overflow-wrap:anywhere}
+@media (min-width:1081px) and (max-width:1220px){
+ #comparison td,#comparison th{padding-left:8px;padding-right:8px}
+ #comparison .track{width:32px}
+}
+
+#export{padding:10px 16px}
+#comparison .leading{color:#087465}
+@media(max-width:680px){
+ .lead.spread{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}
+ .lead.spread>div{display:contents}
+ .lead.spread p{grid-row:2;grid-column:1/-1;margin-top:0}
+ #export{grid-column:2;grid-row:1;padding:6px 10px;min-height:34px;gap:6px}
+ #fileMeta{font-size:12px}
+ #comparison,#comparison tbody{display:block}
+ #comparison thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #comparison tbody tr{display:grid;grid-template-columns:repeat(5,1fr);padding:10px;
+   border-top:1px solid var(--line);row-gap:7px}
+ #comparison tbody tr.counts{grid-template-columns:repeat(4,1fr)}
+ #comparison td{border:0;height:auto;text-align:center;padding:0;font-size:13px}
+ #comparison td:first-child{grid-column:1/-1;padding-left:6px}
+ #comparison td.val{border-right:1px solid var(--line)}
+ #comparison td:not(:first-child):before{display:block;content:attr(data-title);
+   font-weight:500;font-size:11px;color:var(--muted);margin-bottom:2px}
+ #comparison .name{font-size:14px}
+ #classTable th,#classTable td{padding:9px 5px;font-size:12px}
+ #classTable th:first-child,#classTable td:first-child{padding-left:10px}
+ #classTable th:last-child,#classTable td:last-child{padding-right:10px}
+ #rows{display:block;min-width:0}
+ #rows thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ #rows tbody{display:block}
+ #rows tr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+   padding:15px;border-top:1px solid var(--line)}
+ #rows td,#rows td:not(:nth-child(2)){border:0;padding:0;width:auto}
+ #rows td:nth-child(2){flex:1;min-width:72%}
+ #rows td:first-child{align-self:flex-start;color:var(--muted)}
+ #rows td:nth-child(3){margin-left:auto}
+ #rows td:nth-child(3):not(:last-child):after{content:" →";color:var(--muted)}
+ #rows td:last-child{font-weight:600}
+ #rows td:only-child{width:100%;font-weight:400}
+}
+@media(max-width:380px){
+ .lead h1{font-size:20px}
+ #export{padding:6px 8px}
+ #export svg{display:none}
+ .tabs{gap:14px}
+ .tab{font-size:13px}
+ #comparison tbody tr{padding:9px 5px}
+ #comparison td{font-size:12px}
+ #comparison td:not(:first-child):before{font-size:10px}
+ .legend span{font-size:12px}
+ .legend b{font-size:13px}
+ .actions{gap:6px}
+}
+
+#exitApp{padding:7px 11px;font-size:13px;min-height:34px}
+#articleExport{padding:10px 16px}
+#articleForm{margin-bottom:19px}
+.url-row{margin:9px 0 10px;gap:12px}
+.url-field{border:1px solid #cdd6e0;padding:0 13px;border-radius:9px;flex:1;min-width:0}
+.url-field:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--tint)}
+.url-field svg{color:#61738c}
+#articleUrl{min-width:0;flex:1;outline:0;border:0;padding:12px 0;background:white}
+#fetchArticle{min-height:46px;padding-inline:24px}
+#exampleLink,.kicker{color:var(--accent)}
+.kicker{font-size:12px;font-weight:650;text-transform:uppercase;letter-spacing:.8px}
+.example{display:flex;align-items:center;justify-content:space-between;padding:33px 46px;
+ background:linear-gradient(110deg,#fff,#fbf6f8);gap:24px}
+.example-text h2{max-width:620px;font-size:22px;line-height:1.35;margin:8px 0}
+.example-text button{margin-top:20px;color:var(--accent)}
+.paper{width:30%;min-width:215px;max-width:304px;height:auto}
+#articleResults .box{margin-top:19px}
+.article-head{align-items:flex-start;gap:16px}
+#sourceLink{display:inline-block;color:var(--ink);text-decoration:none;font-weight:650;
+ font-size:19px;line-height:1.4;overflow-wrap:anywhere}
+#sourceLink:hover{color:var(--accent);text-decoration:underline}
+#sourceLink svg{color:var(--muted);margin-left:6px;width:16px}
+#articleMeta{margin:6px 0 0}
+#distribution{height:13px;background:#f2f5f7;border-radius:6px;display:flex;gap:2px;
+ overflow:hidden;margin:21px 0 16px}
+#articleStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stat{border-radius:11px;text-align:left;display:block;padding:13px 18px;
+ border:1px solid transparent;color:var(--ink)}
+.stat[aria-pressed=true],.stat:hover{border-color:currentColor}
+.stat .row{font-size:14px;font-weight:600}
+.stat .spread{font-size:17px;margin-top:4px}
+.stat strong{font-size:26px;line-height:1.3;letter-spacing:-.6px}
+.stat.l0{background:#fdf2f4;color:#a2394e}.stat.l1{background:#eef3fa;color:#3c608d}
+.stat.l2{background:#e7f6f0;color:#0b7064}
+#articleCaption{margin-top:14px}
+#articleComments .heading{flex-wrap:wrap}
+.articleItem{display:grid;grid-template-columns:30px 1fr 94px;align-items:start;gap:12px;
+ border-top:1px solid var(--line);padding:16px 22px}
+.articleItem .chip{justify-self:end}
+.articleItem p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+#closed{display:grid;place-items:center;text-align:center;min-height:80vh}
+@media(max-width:1150px){
+ .tabs{gap:18px;margin-left:1%}
+ .status{display:none}
+}
+@media(max-width:950px){
+ .tab svg{display:none}
+ .brand small{display:none}
+ .tabs{gap:14px}
+}
+@media(max-width:780px){
+ header .wrap{column-gap:5px}
+ .brand{gap:7px;margin-right:auto}
+ header .link{border:0;padding-left:0;font-size:12px}
+ .tabs{justify-content:space-between;width:100%;gap:0;margin-left:0}
+ #exitApp{padding:5px 8px;font-size:12px;min-height:30px}
+ .tab{font-size:13px;gap:0}
+ .article-tip,.article-head{flex-wrap:wrap}
+ #articleStats{gap:7px}
+ .stat{padding:9px 12px}
+ .example{padding:20px}.example-text h2{font-size:18px}
+ .paper{display:none}
+ #articleExport{padding:6px 10px}
+ .articleItem{padding:12px 14px;grid-template-columns:23px 1fr;gap:5px}
+ .articleItem .chip{grid-column:2;justify-self:start}
+ #articleSearch{min-width:80px;flex:1}
+}
+@media(max-width:580px){
+ .tab{font-size:12px}
+ .url-row{flex-wrap:wrap;gap:10px}
+ .url-field,#fetchArticle{width:100%;flex:auto}
+ .stat .spread{display:block;font-size:13px}
+ .stat strong{display:block;font-size:22px}
+ .stat .row{font-size:12px;gap:4px}
+ .stat{padding:9px 7px}
+ #articleStats .dot{width:6px;height:6px}
+ #articleCaption{font-size:12px}
+ #sourceLink{font-size:17px}
+ #articleExport{grid-column:2;grid-row:1;min-height:34px;gap:5px}
+}
+@media(max-width:375px){.tab{font-size:11px}.brand b{font-size:18px}#articleExport svg{display:none}}
+
+
+/* Các bài mẫu và biểu đồ cảm xúc */
+:root{--shadow:0 3px 9px #15243b06}
+body{background:#f5f6f9}
+.box{box-shadow:0 3px 9px #22334b05,0 1px 2px #22334b04}
+.btn,.stat,.suggestion,.tab{transition:background .16s,border-color .16s,box-shadow .16s}
+.btn.primary{box-shadow:0 3px 6px #83123822}
+#articleExample{padding:0;background:transparent;border:0;box-shadow:none;display:block}
+.featured{position:relative;display:flex;align-items:center;justify-content:space-between;
+ border-radius:17px;overflow:hidden;padding:32px 43px;color:white;isolation:isolate;
+ background:radial-gradient(ellipse at 13% -55%,#b4426b,transparent 71%),
+ linear-gradient(115deg,#681333 0%,#871c42 62%,#501d42 100%)}
+.featured:before,.featured:after{content:"";position:absolute;z-index:-1;
+ right:-70px;top:-172px;width:530px;height:530px;border:1px solid #ffffff26;
+ border-radius:50%;box-shadow:0 0 0 36px #ffffff08,0 0 0 72px #ffffff08,0 0 0 108px #ffffff08}
+.featured:after{right:37px;top:-56px;width:315px;height:315px;border-color:#ffffff1c}
+.featured .kicker{display:inline-flex;align-items:center;gap:7px;color:#ffe2ee;
+ font-size:11px;letter-spacing:1.4px}
+.featured .kicker:before{content:"";width:21px;height:2px;background:#f4b8cb}
+.featured .example-text h2{font-family:"Times New Roman",serif;max-width:610px;
+ font-size:32px;line-height:1.2;margin:10px 0 8px;font-weight:700;letter-spacing:-.35px}
+.featured .sub{color:#fae3eb;font-size:14px}
+.featured .btn{margin-top:19px;border:none;color:#82143c;box-shadow:0 3px 9px #41102325}
+.paper{width:32%;max-width:348px;filter:drop-shadow(0 10px 14px #40032338)}
+.examples{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:17px}
+.suggestion{display:flex;gap:16px;align-items:center;padding:18px 23px;white-space:normal;
+ text-align:left;line-height:1.42;font-weight:600;background:#fff}
+.suggestion>span:nth-child(2){flex:1}
+.suggestion .topicicon{display:grid;place-items:center;width:46px;height:46px;
+ border-radius:13px;color:#3f62a0;background:#ebf1fb;flex-shrink:0}
+.suggestion .topicicon svg{height:24px;width:24px}
+.suggestion:last-child .topicicon{background:#ddf4ef;color:#11786b}
+.suggestion .sub{display:block;font-weight:500;margin-bottom:4px;font-size:12px}
+.suggestion>svg{color:#8090a2}
+.suggestion:hover{border-color:#c490a3;box-shadow:0 3px 12px #7425440e}
+#articleCaption{display:flex;align-items:flex-start;gap:7px}
+#articleCaption svg{flex-shrink:0;width:16px;height:16px;margin-top:2px}
+#articleStats .row svg{width:20px;height:20px}
+.articleItem:nth-child(even){background:#fafbfd}
+.articleItem:hover{background:#f6f8fb}
+#guideBox{max-height:83vh}
+#articleStatus.busy{background:white;border:1px solid var(--line);padding:20px 24px;color:#5e3144}
+#articleStatus.busy .spin{border-color:#f4dce4;border-top-color:#9d2047}
+@media(max-width:850px){
+ .featured{padding:23px}
+ .featured .example-text h2{font-size:24px}
+ .examples{grid-template-columns:1fr;gap:11px;margin-top:11px}
+ .suggestion{padding:14px;gap:12px}
+}
+@media(max-width:580px){
+ .featured .example-text h2{font-size:22px}
+ .featured .sub{font-size:13px}
+ .featured:before{right:-390px}.featured:after{right:-290px}
+ #articleStats .row svg{width:15px;height:15px}
+}
+@media(max-width:365px){
+ #articleStats .row svg{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap spread">
+    <div class="brand">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><rect x="0" y="0" width="36" height="36" rx="10" stroke="none" fill="#9d2047"/>
+        <path d="M8 12Q8 9 11 9H25Q28 9 28 12V22Q28 25 25 25H16L11 29V25Q8 25 8 22Z" stroke="white"/>
+        <path d="M13 20V17M18 20V13M23 20V15" stroke="white" stroke-width="2.2"/>
+      </svg>
+      <b>VnExpress</b><small>NLP</small>
+    </div>
+    <nav class="tabs" aria-label="Chức năng">
+      <button class="tab" id="singleTab" aria-controls="single" aria-pressed="false"><i data-icon="chat"></i>Thử bình luận</button>
+      <button class="tab on" id="batchTab" aria-controls="batch" aria-pressed="true"><i data-icon="bar"></i>Đánh giá mô hình</button>
+      <button class="tab" id="articleTab" aria-controls="article" aria-pressed="false"><i data-icon="url"></i>Phân tích bài báo</button>
+    </nav>
+    <span class="status"><span class="dot"></span>Xử lý tại máy</span>
+    <button class="link" id="guide"><i data-icon="help"></i>Hướng dẫn</button>
+    <button id="exitApp" class="btn" hidden>Thoát</button>
+  </div>
+</header>
+<main class="wrap">
+<section id="batch">
+  <div class="lead spread">
+    <div><h1>Đánh giá mô hình</h1><p>So sánh 4 mô hình phân loại cảm xúc trên bình luận VnExpress.</p></div>
+    <a class="btn" id="export" download hidden><i data-icon="download"></i>Xuất Excel</a>
+  </div>
+  <div class="box file row" id="drop">
+    <span class="file-icon"><i data-icon="sheet"></i><b id="fileType">CSV</b></span>
+    <div class="fileinfo">
+      <div class="row"><h2 class="filename" id="fileName">test.csv</h2><span id="fileTag" class="pill" hidden></span></div>
+      <p class="sub" id="fileMeta">Kéo thả tệp CSV hoặc Excel vào đây</p>
+    </div>
+    <div class="actions row">
+      <input id="file" type="file" accept=".csv,.xlsx" hidden>
+      <button class="link" id="resetDemo" hidden>Dùng test.csv</button>
+      <button class="btn" id="upload"><i data-icon="upload"></i>Tải tệp lên</button>
+      <button class="btn primary" id="run"><i data-icon="play"></i>Chạy lại</button>
+    </div>
+  </div>
+  <div role="status" aria-live="polite" id="notice" class="strip busy" hidden></div>
+  <div id="results" hidden>
+    <div class="grid">
+      <article class="box">
+        <div class="heading spread">
+          <h2 id="compareTitle">So sánh mô hình</h2>
+          <button class="link" id="metricsGuide"><i data-icon="info"></i>Cách tính</button>
+        </div>
+        <div class="scroller">
+          <table id="comparison" aria-label="Bảng điểm các mô hình"><thead></thead><tbody></tbody></table>
+        </div>
+        <div class="note"><i data-icon="star"></i><span id="chosen"></span></div>
+      </article>
+      <article id="summary" class="box">
+        <div class="heading spread">
+          <h2 id="summaryTitle">Kết quả dự đoán</h2>
+          <select id="model" aria-label="Xem chi tiết mô hình"></select>
+        </div>
+        <div class="gauge-wrap">
+          <div class="gauge" id="gauge"><div class="inside">
+            <strong id="gaugeValue"></strong><span class="sub" id="gaugeCaption"></span>
+          </div></div>
+          <div class="legend" id="legend"></div>
+        </div>
+      </article>
+    </div>
+    <section id="detail">
+      <div class="section"><h2>Chi tiết theo nhãn</h2><span class="model-label" id="detailModel"></span></div>
+      <div class="grid detail-grid">
+        <article class="box">
+          <div class="heading"><h2>Chỉ số từng lớp</h2>
+            <p class="sub">Số câu được tính theo nhãn trong tệp.</p></div>
+          <div class="scroller"><table id="classTable">
+            <thead><tr><th>Nhãn</th><th>Số câu</th><th>Precision</th><th>Recall</th><th>F1-score</th></tr></thead>
+            <tbody></tbody>
+          </table></div>
+        </article>
+        <article class="box">
+          <div class="heading"><h2>Ma trận nhầm lẫn</h2>
+            <p class="sub">Hàng là nhãn trong tệp, cột là dự đoán. Chọn một ô để xem câu.</p></div>
+          <div class="matrix"><div id="matrix" class="matrix-grid"></div></div>
+        </article>
+      </div>
+    </section>
+    <article id="comments" class="box">
+      <div class="heading spread">
+        <div><h2>Đối chiếu bình luận</h2><p class="sub" id="rowsCaption"></p></div>
+        <div class="tools">
+          <input type="search" placeholder="Tìm bình luận hoặc mã…" aria-label="Tìm bình luận hoặc mã" id="query">
+          <select id="sentiment" aria-label="Lọc nhãn dự đoán"></select>
+          <select id="correctness" aria-label="Lọc kết quả">
+            <option value="">Mọi kết quả</option><option value="false">Dự đoán sai</option>
+            <option value="true">Dự đoán đúng</option>
+          </select>
+        </div>
+      </div>
+      <div id="filterNote" hidden></div>
+      <div class="scroller">
+        <table id="rows"><thead></thead><tbody></tbody></table>
+      </div>
+      <div class="spread paging">
+        <p class="sub" id="countRows"></p>
+        <div class="row">
+          <button class="btn" id="prev" aria-label="Trang trước"><i data-icon="left"></i></button>
+          <span class="sub" id="page"></span>
+          <button class="btn" id="next" aria-label="Trang sau"><i data-icon="right"></i></button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="single" hidden>
+  <div class="lead"><h1>Thử bình luận</h1><p>Dự đoán cảm xúc của một bình luận và đối chiếu bốn mô hình.</p></div>
+  <div class="grid single-grid">
+    <form id="formOne" class="box panel">
+      <h2><label for="singleText">Nội dung bình luận</label></h2>
+      <textarea id="singleText" maxlength="10000" placeholder="Nhập bình luận tiếng Việt…" required></textarea>
+      <button type="button" id="tryText" class="link">Dùng ví dụ “Tôi rất ủng hộ chính sách này.”</button>
+      <div class="spread">
+        <select id="topic" aria-label="Chủ đề để xử lý từ viết tắt">
+          <option value="">Chủ đề (tùy chọn)</option>
+          <option>Giáo dục</option><option>Hạ tầng - Giao thông</option>
+          <option>Y tế</option><option>Nhà ở - Đất đai</option>
+          <option>Thuế - Tài chính</option><option>Bộ máy - Hành chính</option>
+        </select>
+        <button class="btn primary" id="predict" type="submit"><i data-icon="play"></i>Dự đoán</button>
+      </div>
+      <div id="oneError" class="strip error" hidden></div>
+    </form>
+    <div class="box panel" aria-live="polite">
+      <h2>Kết quả phân tích</h2>
+      <div class="muted" id="singleState"><i data-icon="chat"></i>
+        <p>Nhập một bình luận rồi chọn Dự đoán.</p></div>
+      <div id="oneResult" hidden></div>
+    </div>
+  </div>
+</section>
+
+<section id="article" hidden>
+  <div class="lead spread">
+    <div>
+      <h1>Phân tích bài báo</h1>
+      <p>Dán link VnExpress để tự động thu thập và phân loại cảm xúc của từng bình luận.</p>
+    </div>
+    <a class="btn" id="articleExport" download hidden><i data-icon="download"></i>Xuất Excel</a>
+  </div>
+  <form class="box panel" id="articleForm">
+    <label for="articleUrl"><b>Link bài viết trên VnExpress</b></label>
+    <div class="row url-row">
+      <span class="url-field row">
+        <i data-icon="url"></i>
+        <input type="text" id="articleUrl" inputmode="url" spellcheck="false" autocomplete="off"
+               maxlength="4096" required placeholder="https://vnexpress.net/ten-bai-bao-1234567.html">
+      </span>
+      <button class="btn primary" id="fetchArticle"><i data-icon="play"></i>Phân tích</button>
+    </div>
+    <div class="spread article-tip">
+      <p class="sub">Cần Internet để đọc bình luận và phản hồi công khai. Tối đa 500 lượt mỗi bài.</p>
+      <button class="link" type="button" id="exampleLink"><i data-icon="url"></i>Thử bài mẫu</button>
+    </div>
+  </form>
+  <div role="status" aria-live="polite" id="articleStatus" class="strip" hidden></div>
+  <div class="box example" id="articleExample">
+    <div class="featured"><div class="example-text">
+      <span class="kicker">Bài mẫu · Nhà ở</span>
+      <h2>Nhà ở xã hội dự kiến vẫn được bán lại theo giá thị trường sau 5 năm</h2>
+      <p class="sub">Xem độc giả phản hồi thế nào về đề xuất này.</p>
+      <button class="btn" type="button" id="exampleButton">Phân tích bài mẫu<i data-icon="right"></i></button>
+    </div>
+    <svg class="paper" viewBox="0 0 300 160" aria-hidden="true">
+      <g transform="rotate(-7 142 88)">
+        <rect x="64" y="15" width="164" height="134" rx="10" fill="#e8d7df" stroke="none"/>
+        <rect x="57" y="10" width="164" height="134" rx="10" fill="white" stroke="#bd8d9f"/>
+        <rect x="72" y="27" width="77" height="9" rx="4" fill="#9d2047" stroke="none"/>
+        <path d="M72 49H205M72 62H205M72 75H139" stroke="#bbc8d8" stroke-width="6"/>
+        <path d="M72 94H171M72 107H190M72 120H146" stroke="#e3e7ee" stroke-width="6"/>
+      </g>
+      <path d="M157 74q0-9 10-9h88q10 0 10 9v44q0 9-10 9h-54l-21 14v-14h-13q-10 0-10-9z"
+            stroke="none" fill="#9d2047"/>
+      <path d="M177 86H245M177 104H222" stroke="#fff" stroke-width="6"/>
+      <rect x="25" y="59" width="58" height="53" rx="13" fill="#087e75" stroke="none"/>
+      <path d="M41 93v-6m12 6V75m12 18V82" stroke="white" stroke-width="5"/>
+    </svg>
+    </div>
+    <div class="examples">
+      <button class="box suggestion" type="button" data-url="https://vnexpress.net/de-xuat-lay-ten-danh-nhan-dat-ten-duong-sau-20-nam-qua-doi-5150591.html">
+        <span class="topicicon"><svg viewBox="0 0 24 24"><path d="M12 2v20M3 5h15l3 3-3 3H3zM21 14H6l-3 3 3 3h15z"/></svg></span>
+        <span><span class="sub">Đô thị · Bài mẫu</span>Đề xuất lấy tên danh nhân đặt tên đường sau 20 năm qua đời</span>
+        <i data-icon="right"></i>
+      </button>
+      <button class="box suggestion" type="button" data-url="https://vnexpress.net/muc-phat-nong-do-con-cho-xe-dap-dien-qua-thap-5096824.html">
+        <span class="topicicon"><svg viewBox="0 0 24 24"><circle cx="5" cy="16" r="4"/><circle cx="19" cy="16" r="4"/><path d="m5 16 4-8h6l4 8M9 8l3 8H5M12 16l3-8M7 5h4m2-2h3l1 5"/></svg></span>
+        <span><span class="sub">Giao thông · Bài mẫu</span>‘Mức phạt nồng độ cồn cho xe đạp điện quá thấp’</span>
+        <i data-icon="right"></i>
+      </button>
+    </div>
+  </div>
+  <div id="articleResults" hidden>
+    <article class="box panel article-overview">
+      <div class="spread article-head">
+        <div><a id="sourceLink" rel="noreferrer noopener" target="_blank"></a>
+          <p id="articleMeta" class="sub"></p></div>
+        <select id="articleModel" aria-label="Mô hình phân loại bình luận"></select>
+      </div>
+      <div id="distribution" aria-hidden="true"></div>
+      <div id="articleStats"></div>
+      <p class="sub" id="articleCaption"></p>
+    </article>
+    <article class="box" id="articleComments">
+      <div class="heading spread">
+        <h2>Bình luận đã phân loại</h2>
+        <div class="tools">
+          <input type="search" id="articleSearch" placeholder="Tìm nội dung…" aria-label="Tìm trong bài">
+          <select id="articleFilter" aria-label="Lọc theo cảm xúc"></select>
+        </div>
+      </div>
+      <div id="articleList"></div>
+      <div class="spread paging">
+        <p class="sub" id="articleCount"></p>
+        <div class="row">
+          <button class="btn" id="articlePrev" aria-label="Trang trước"><i data-icon="left"></i></button>
+          <span class="sub" id="articlePage"></span>
+          <button class="btn" id="articleNext" aria-label="Trang sau"><i data-icon="right"></i></button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+<dialog id="exitDialog">
+  <h2>Thoát VnExpress NLP?</h2>
+  <p>Ứng dụng sẽ dừng trên máy. Hãy xuất Excel trước nếu bạn muốn lưu kết quả.</p>
+  <div class="spread"><button class="btn" data-close>Quay lại</button>
+  <button class="btn primary" id="exitNow">Thoát ứng dụng</button></div>
+</dialog>
+
+<footer><i data-icon="shield"></i>Mô hình chạy trên máy. Ứng dụng chỉ cần Internet khi lấy bình luận từ VnExpress.</footer>
+</main>
+
+<dialog id="guideBox">
+  <div class="spread"><h2>Hướng dẫn chạy thử</h2><button class="btn" aria-label="Đóng" data-close>Đóng</button></div>
+  <h3>Phân tích bài báo</h3>
+  <p>Dán đường dẫn của một bài VnExpress vào ô link. Ứng dụng tự đọc tối đa 500 bình luận và phản hồi công khai rồi phân loại bằng mô hình MLP. Bấm vào một nhóm cảm xúc để xem các câu tương ứng.</p>
+  <p>Đây là dự đoán về những bình luận tải được. Kết quả không đại diện cho ý kiến của toàn bộ độc giả.</p>
+  <h3>Đánh giá mô hình với tệp</h3>
+  <h3>1. Chọn tệp</h3>
+  <p>Ứng dụng tự chạy với <code>data/test.csv</code> khi mở. Chọn <b>Tải tệp lên</b> hoặc kéo tệp vào thanh tên tệp. Bạn có thể dùng CSV UTF-8 hoặc trang đầu Excel .xlsx, tối đa 10 MB và 5.000 dòng.</p>
+  <h3>2. Kiểm tra cột</h3>
+  <p>Dùng <code>comment</code> hoặc <code>Bình luận</code> và <code>label</code> hoặc <code>Nhãn</code> với ba giá trị Tiêu cực, Trung tính, Tích cực. Nếu có cột <code>split</code> hoặc <code>Tập</code>, chỉ các dòng Test được chấm.</p>
+  <p>Khi không có nhãn, bạn vẫn nhận được dự đoán của cả bốn mô hình. Với bình luận mới, có thể thêm <code>policy_group</code> để xử lý từ viết tắt theo chủ đề.</p>
+  <h3>3. Xem kết quả</h3>
+  <p>Chọn một dòng mô hình để xem chi tiết. Nhấn vào ô của ma trận để tìm các câu nhầm nhãn, hoặc xuất Excel để xem dự đoán từng dòng.</p>
+  <a class="btn primary" href="/test.csv" download><i data-icon="download"></i>Tải tệp mẫu test.csv</a>
+</dialog>
+<dialog id="metricBox">
+  <div class="spread"><h2>Cách đọc bảng điểm</h2><button class="btn" aria-label="Đóng" data-close>Đóng</button></div>
+  <p><b>F1 Val</b> là Macro-F1 trên tập Validation đã dùng khi thực nghiệm. Mô hình mặc định có F1 Val cao nhất. Tải tệp mới chỉ thay đổi kết quả đánh giá.</p>
+  <p><b>Accuracy</b> là số dự đoán đúng chia cho tổng số bình luận.</p>
+  <p><b>Precision</b> cho biết trong số câu dự đoán thuộc một lớp, có bao nhiêu câu thực sự thuộc lớp đó.</p>
+  <p><b>Recall</b> cho biết mô hình tìm đúng bao nhiêu câu trong số các câu thuộc một lớp.</p>
+  <p><b>Macro-F1</b> là trung bình F1 của ba lớp. F1 từng lớp là trung bình điều hòa giữa Precision và Recall. Precision và Recall trong bảng so sánh cũng lấy trung bình đều trên ba lớp. Phép chia cho 0 được quy ước trả về 0.</p>
+  <p id="featureInfo" class="muted"></p>
+</dialog>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const paths = {
+  url:'<path d="m10 14 4-4M6 11l-2 2a5 5 0 0 0 7 7l3-3M10 7l3-3a5 5 0 0 1 7 7l-2 2"/>',
+  external:'<path d="M13 4h7v7M20 4 10 14M10 5H5v14h14v-5"/>',
+  bar:'<path d="M4 19h16M6 15v-4m6 4V5m6 10V8"/>',
+  chat:'<path d="M5 4h14q2 0 2 2v10q0 2-2 2H9l-5 3v-3q-2 0-2-2V6q0-2 3-2zM7 9h10M7 13h6"/>',
+  sheet:'<path d="M6 2h8l5 5v15H5V2ZM14 2v6h5M8 12h8M8 16h8M12 12v7"/>',
+  help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6q-1.5.6-1.5 2M12 17v.1"/>',
+  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.25"/>',
+  upload:'<path d="M12 16V3M7 8l5-5 5 5M4 15v5h16v-5"/>',
+  download:'<path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/>',
+  play:'<path fill="currentColor" d="M6 4v16l13-8z"/>',
+  shield:'<path d="M12 2l8 3v6q0 7-8 11-8-4-8-11V5zM8.5 12l2.5 2.5 5-5"/>',
+  star:'<path d="M12 2l3 6.6L22 10l-5.2 5 .9 7-5.7-3.5L6 22l1-7-5-5 7-1.4Z"/>',
+  net:'<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M6 15l5-8m2 0 5 8M8 18h8"/>',
+  svm:'<path d="M3 20 21 4"/><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="17" r="2.5"/>',
+  lr:'<path d="M3 18c14 0 4-12 18-12M4 5v14h16"/>',
+  nb:'<path d="M2 18c7 0 5-13 10-13s3 13 10 13M12 10v10"/>',
+  left:'<path d="M15 5 8 12l7 7"/>',right:'<path d="m9 5 7 7-7 7"/>'
+};
+const icon = name => '<svg viewBox="0 0 24 24" aria-hidden="true">'+paths[name]+'</svg>';
+document.querySelectorAll('[data-icon]').forEach(el => el.outerHTML = icon(el.dataset.icon));
+const esc = value => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;')
+  .replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const pct = n => (100*n).toFixed(2).replace('.',',')+'%';
+const number = n => n.toLocaleString("vi-VN");
+const colors = ['#c85067','#698bb7','#108577'];
+const marker = color => '<span class="dot" style="background:'+color+'"></span>';
+const chip = (data,i) => '<span class="chip l'+i+'">'+esc(data.labels[i])+'</span>';
+const tableHead = columns => '<tr>'+columns.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr>';
+const wait = ms => new Promise(resolve => setTimeout(resolve,ms));
+let file = null, result = null, active = null, page = 0, pair = null, busy = false;
+const perPage = 10;
+
+
+// 01. Gửi dữ liệu cho Python và theo dõi quá trình tạo đặc trưng.
+async function runPython(form, onProgress) {
+  const response = await fetch('/api/evaluate', {
+    method: 'POST', headers: {'X-NLP':'1'}, body: form
+  });
+  const job = await response.json();
+  if (!response.ok) throw new Error(job.message);
+  while (true) {
+    await wait(230);
+    const check = await fetch('/api/status/'+job.id);
+    const state = await check.json();
+    if (!check.ok || state.state === 'error') throw new Error(state.message);
+    if (state.state === 'ready') return {...state.result, id:job.id};
+    if (onProgress) onProgress(...state.progress,state.phase);
+  }
+}
+
+function showNotice(text, kind='') {
+  const box = $('notice');
+  box.hidden = !text;
+  box.className = 'strip '+kind;
+  box.innerHTML = (kind === 'busy' ? '<span class="spin"></span>' : '')+esc(text);
+}
+
+function errorText(error) {
+  return error instanceof TypeError || error instanceof SyntaxError
+    ? 'Chưa nhận được kết quả. Kiểm tra app.py đang chạy và thử lại.'
+    : error.message;
+}
+
+async function runBatch(chosenFile) {
+  if (busy) return;
+  file = chosenFile;
+  busy = true;
+  const buttons = ['run','upload','resetDemo','file'];
+  buttons.forEach(id => $(id).disabled = true);
+  $('resetDemo').hidden = !file;
+  $('results').hidden = $('export').hidden = $('fileTag').hidden = true;
+  $('fileName').textContent = file ? file.name : 'test.csv';
+  $('fileType').textContent = file ? file.name.split('.').pop().toUpperCase().slice(0,4) : 'CSV';
+  $('fileMeta').textContent = 'Đang đọc dữ liệu…';
+  showNotice('Đang chạy 4 mô hình Python…','busy');
+  try {
+    const form = new FormData();
+    form.set('mode', file ? 'upload' : 'demo');
+    if (file) {
+      if (file.size > 10*1024*1024) throw new Error('Vui lòng chọn tệp dưới 10 MB.');
+      form.set('file',file);
+    }
+    result = await runPython(form, (done,total) => {
+      if (total) showNotice(`Đang tạo đặc trưng cho bình luận mới · ${done}/${total}`,'busy');
+    });
+    const details = [number(result.count)+' bình luận'];
+    if (result.articles) details.push(number(result.articles)+' bài báo');
+    details.push('4 mô hình',result.seconds.toLocaleString('vi-VN')+' giây');
+    $('fileMeta').textContent = details.join('  ·  ');
+    $('fileTag').textContent = result.truth ? 'Đã đánh giá' : 'Chỉ dự đoán';
+    $('fileTag').hidden = false;
+    $('export').href = '/export/'+result.id;
+    showNotice(result.warnings.join(' '));
+    showResults();
+    $('export').hidden = $('results').hidden = false;
+  } catch (error) {
+    $('fileMeta').textContent = 'Chưa đánh giá được tệp này';
+    showNotice(errorText(error),'error');
+  } finally {
+    buttons.forEach(id => $(id).disabled = false);
+    busy = false;
+  }
+}
+
+$('upload').onclick = () => $('file').click();
+$('file').onchange = event => {
+  const selected = event.target.files[0];
+  event.target.value = '';
+  if (selected) runBatch(selected);
+};
+$('run').onclick = () => runBatch(file);
+$('resetDemo').onclick = () => runBatch(null);
+$('drop').ondragover = event => {
+  event.preventDefault();
+  if (!busy) $('drop').classList.add('drag');
+};
+$('drop').ondragleave = () => $('drop').classList.remove('drag');
+$('drop').ondrop = event => {
+  event.preventDefault();
+  $('drop').classList.remove('drag');
+  const files = event.dataTransfer.files;
+  if (busy) return;
+  if (files.length === 1) runBatch(files[0]);
+  else showNotice('Vui lòng kéo từng tệp một.','error');
+};
+
+// 02. Mô hình mặc định được chọn từ thí nghiệm trên Validation.
+function modelName(model, data, button=false) {
+  const icons = {'MLP':'net','Linear SVM':'svm','Logistic Regression':'lr','Multinomial NB':'nb'};
+  const symbol = icons[model.name] || 'bar';
+  const name = button ? `<button>${esc(model.name)}</button>` : esc(model.name);
+  const tag = model.name === data.best ? `<span class="tag">${icon('star')}Mặc định</span>` : '';
+  const index = Object.keys(icons).indexOf(model.name);
+  return `<div class="name"><span class="model-dot c${index}">${icon(symbol)}</span>${name}${tag}</div>`;
+}
+
+function predictionCounts(model) {
+  return result.labels.map((_, i) => model.pred.filter(p => p === i).length);
+}
+
+function showResults() {
+  const {truth, models, labels, best} = result;
+  const selected = models.findIndex(m => m.name === best);
+  $('compareTitle').textContent = truth ? 'So sánh mô hình' : 'Số dự đoán theo nhãn';
+  $('summaryTitle').textContent = truth ? 'Kết quả dự đoán' : 'Phân bố nhãn';
+  const headings = truth ? ['Accuracy','Precision','Recall','Macro-F1'] : labels.map(esc);
+  const highestF1 = truth ? Math.max(...models.map(m => m.f1)) : null;
+  const table = $('comparison');
+  table.tHead.innerHTML = tableHead(['Mô hình','F1 Val',...headings]);
+  table.tHead.rows[0].cells[1].className = 'val';
+  table.tBodies[0].innerHTML = models.map((m,i) => {
+    const scores = truth ? [pct(m.accuracy),pct(m.precision),pct(m.recall),
+      `<span class="smallmetric ${m.f1 === highestF1 ? 'leading' : ''}"><span class="track"><span style="width:${100*m.f1}%"></span>
+       </span>${pct(m.f1)}</span>`] : predictionCounts(m).map(number);
+    return `<tr class="${truth ? '' : 'counts'}" data-model="${i}"><td>${modelName(m,result,true)}</td>
+      <td data-title="F1 Val" class="val ${i === selected ? 'strong' : ''}">${pct(m.val)}</td>
+      ${scores.map((value,k) => `<td data-title="${headings[k]}">${value}</td>`).join('')}</tr>`;
+  }).join('');
+  $('chosen').textContent = truth
+    ? `${best} có Macro-F1 cao nhất trên Validation (${pct(models[selected].val)}). Tệp Test chỉ dùng để đánh giá.`
+    : 'Tệp chưa có nhãn đối chiếu. Bảng hiển thị số câu từng mô hình dự đoán cho mỗi nhãn.';
+  $('featureInfo').textContent =
+    `Cả bốn mô hình Python dùng chung ${number(result.features)} đặc trưng của nhóm, gồm TF-IDF, tín hiệu ngôn ngữ và biểu diễn ngữ nghĩa XLM-T.`;
+  $('model').innerHTML = models.map((m,i)=>`<option value="${i}">${esc(m.name)}</option>`).join('');
+  $('detail').hidden = $('correctness').hidden = !truth;
+  $('sentiment').innerHTML = '<option value="">Mọi dự đoán</option>'+
+    labels.map((name,i)=>`<option value="${i}">${esc(name)}</option>`).join('');
+  $('rows').tHead.innerHTML = tableHead(truth
+    ? ['STT','Bình luận','Nhãn trong tệp','Dự đoán','Kết quả'] : ['STT','Bình luận','Dự đoán']);
+  $('query').value = $('correctness').value = '';
+  selectModel(selected);
+}
+
+function selectModel(index) {
+  active = result.models[index];
+  $('model').value = index;
+  for (const row of $('comparison').tBodies[0].rows) {
+    const selected = row.sectionRowIndex === index;
+    row.classList.toggle('current', selected);
+    row.querySelector('button').setAttribute('aria-pressed',selected);
+  }
+  $('detailModel').textContent = active.name;
+  $('rowsCaption').textContent = 'Mô hình đang xem · '+active.name;
+  pair = null;
+  page = 0;
+  showGauge();
+  if (result.truth) showClasses();
+  showRows();
+}
+$('model').onchange = event => selectModel(Number(event.target.value));
+$('comparison').tBodies[0].onclick = event => {
+  const row = event.target.closest('tr');
+  if (row) selectModel(Number(row.dataset.model));
+};
+
+function showGauge() {
+  const labeled = !!result.truth;
+  const counts = labeled ? [active.correct, result.count-active.correct] : predictionCounts(active);
+  const names = labeled ? ['Đúng','Sai'] : result.labels;
+  const palette = labeled ? ['#0a8278','#e3888c'] : colors;
+  let start = 0;
+  const segments = counts.map((n,i) => {
+    const end = start+n/result.count*100;
+    const portion = `${palette[i]} ${start}% ${end}%`;
+    start = end;
+    return portion;
+  });
+  $('gauge').style.background = 'conic-gradient('+segments.join(',')+')';
+  $('gaugeValue').textContent = labeled ? pct(active.accuracy) : number(result.count);
+  $('gaugeCaption').textContent = labeled ? 'Accuracy' : 'bình luận';
+  $('legend').classList.toggle('distribution',!labeled);
+  $('legend').innerHTML = counts.map((n,i) =>
+    `<span>${marker(palette[i])} ${esc(names[i])} <b>${number(n)}</b></span>`).join('');
+}
+
+function showClasses() {
+  const labels = result.labels.map(esc);
+  $('classTable').tBodies[0].innerHTML = active.classes.map((c,i) => `
+    <tr><td><span class="classname">${marker(colors[i])}${labels[i]}</span></td>
+    <td>${number(c.count)}</td><td>${pct(c.precision)}</td><td>${pct(c.recall)}</td>
+    <td class="strong">${pct(c.f1)}</td></tr>`).join('');
+  const maximum = Math.max(...active.matrix.flat());
+  let grid = '<div class="axis side">Thực tế ↓</div>'+
+    labels.map(name => `<div class="axis">${name}</div>`).join('');
+  active.matrix.forEach((row,i) => {
+    grid += `<div class="axis side">${labels[i]}</div>`;
+    row.forEach((n,j) => {
+      const shade = n/maximum;
+      const background = i === j ? `rgba(0, 112, 101, ${.15+.85*shade})`
+        : `rgba(213, 83, 100, ${.045+.55*shade})`;
+      const ink = i === j && shade > .61 ? 'white' : '#17273b';
+      const label = `${labels[i]} → ${labels[j]} · ${number(n)} câu`;
+      grid += `<button data-row="${i}" data-col="${j}" ${n ? '' : 'disabled'}
+        title="${label}" aria-label="${label}" style="background:${background};color:${ink}">
+        ${number(n)}</button>`;
+    });
+  });
+  $('matrix').innerHTML = grid;
+}
+
+
+// 03. Lọc các bình luận của mô hình đang xem.
+function showRows() {
+  const {texts, ids, labels, truth, titles} = result;
+  const query = $('query').value.trim().toLowerCase();
+  const sentiment = $('sentiment').value;
+  const correctness = $('correctness').value;
+  const matches = [];
+  active.pred.forEach((value,i) => {
+    if (pair && (truth[i] !== pair[0] || value !== pair[1])) return;
+    if (sentiment && value !== Number(sentiment)) return;
+    if (truth && correctness && String(value === truth[i]) !== correctness) return;
+    if (query && !(texts[i]+' '+(ids[i] || '')).toLowerCase().includes(query)) return;
+    matches.push(i);
+  });
+  const start = page*perPage;
+  const pages = Math.max(1, Math.ceil(matches.length/perPage));
+  $('filterNote').hidden = !pair;
+  if (pair) {
+    $('filterNote').innerHTML = `Nhãn trong tệp <b>${esc(labels[pair[0]])}</b> →
+      Dự đoán <b>${esc(labels[pair[1]])}</b> <button id="clearPair">Bỏ lọc ô</button>`;
+    $('clearPair').onclick = () => {pair = null; page = 0; showRows();};
+  }
+  for (const b of $('matrix').querySelectorAll('button')) {
+    b.classList.toggle('selected', !!pair && b.dataset.row == pair[0] && b.dataset.col == pair[1]);
+  }
+  $('rows').tBodies[0].innerHTML = matches.slice(start,start+perPage).map(i => {
+    const info = [ids[i] ? 'Mã '+esc(ids[i]) : '',esc(titles[i] || '')].filter(Boolean).join(' · ');
+    const details = info ? `<details><summary>Thông tin gốc</summary>${info}</details>` : '';
+    const prediction = chip(result,active.pred[i]);
+    const verdict = !truth ? '' : active.pred[i] === truth[i]
+      ? '<td class="ok">Đúng</td>' : '<td class="bad">Sai</td>';
+    return `<tr><td>${i+1}</td><td><span class="excerpt">${esc(texts[i])}</span>${details}</td>
+        ${truth ? '<td>'+chip(result,truth[i])+'</td>' : ''}<td>${prediction}</td>${verdict}</tr>`;
+  }).join('') || `<tr><td colspan="${truth ? 5 : 3}" class="empty">Không tìm thấy bình luận.</td></tr>`;
+  $('countRows').textContent = `${number(matches.length)} / ${number(result.count)} bình luận`;
+  $('page').textContent = `Trang ${page+1} / ${pages}`;
+  $('prev').disabled = page === 0;
+  $('next').disabled = page+1 >= pages;
+}
+$('matrix').onclick = event => {
+  const cell = event.target.closest('button');
+  if (!cell) return;
+  pair = [Number(cell.dataset.row), Number(cell.dataset.col)];
+  $('correctness').value = $('sentiment').value = $('query').value = '';
+  page = 0;
+  showRows();
+  $('comments').scrollIntoView({block:'start'});
+};
+for (const id of ['query','sentiment','correctness']) {
+  $(id).oninput = () => {
+    if (id !== 'query') pair = null;
+    page = 0;
+    showRows();
+  };
+}
+function turnPage(step) {
+  page += step;
+  showRows();
+  $('comments').scrollIntoView({block:'start'});
+}
+$('prev').onclick = () => turnPage(-1);
+$('next').onclick = () => turnPage(1);
+
+// Lượt chạy trên Python có thời hạn. Báo tại chỗ nếu cần chạy lại để tải Excel.
+$('export').onclick = event => downloadResults(event,'ket_qua_cam_xuc.xlsx',showNotice);
+async function downloadResults(event, filename, warn) {
+  event.preventDefault();
+  try {
+    const response = await fetch(event.currentTarget.href);
+    if (!response.ok) throw new Error('Chọn Chạy lại để tạo tệp Excel mới.');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(await response.blob());
+    link.download = filename;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  } catch (error) {
+    warn(errorText(error),'error');
+  }
+}
+
+// 04. Thử một bình luận mới trên cùng các mô hình Python.
+function renderOne(data) {
+  const predictions = data.models.map(m => `<div class="singleRow spread">
+    ${modelName(m,data)}${chip(data,m.pred[0])}</div>`).join('');
+  const bars = data.probabilities.map((prob,i) => `<div class="row">
+    <span>${esc(data.labels[i])}</span>
+    <span class="track"><span style="width:${100*prob}%;background:${colors[i]}"></span></span>
+    <b>${pct(prob)}</b></div>`).join('');
+  $('oneResult').innerHTML = predictions+`<div id="prob"><h3>Xác suất dự đoán của MLP</h3>${bars}</div>`;
+  $('oneResult').hidden = false;
+  $('singleState').hidden = true;
+}
+function clearOne() {
+  $('oneResult').hidden = $('oneError').hidden = true;
+  $('singleState').hidden = false;
+  $('singleState').innerHTML = icon('chat')+'<p>Nhập một bình luận rồi chọn Dự đoán.</p>';
+}
+$('singleText').oninput = $('topic').onchange = clearOne;
+$('tryText').onclick = () => {
+  $('singleText').value = 'Tôi rất ủng hộ chính sách này.';
+  $('singleText').focus();
+  clearOne();
+};
+$('formOne').onsubmit = async event => {
+  event.preventDefault();
+  const form = new FormData();
+  form.set('mode','single');
+  form.set('text',$('singleText').value.trim());
+  form.set('topic',$('topic').value);
+  const buttons = ['singleText','topic','tryText','predict'];
+  buttons.forEach(id => $(id).disabled = true);
+  clearOne();
+  $('singleState').innerHTML = '<p>Đang phân tích bình luận…</p>';
+  try {
+    renderOne(await runPython(form));
+  } catch (error) {
+    clearOne();
+    $('oneError').textContent = errorText(error);
+    $('oneError').hidden = false;
+  } finally {
+    buttons.forEach(id => $(id).disabled = false);
+  }
+};
+
+function openTab(name) {
+  for (const section of ['single','batch','article']) {
+    const selected = name === section;
+    $(section).hidden = !selected;
+    $(section+'Tab').classList.toggle('on',selected);
+    $(section+'Tab').setAttribute('aria-pressed',selected);
+  }
+}
+$('batchTab').onclick = () => openTab('batch');
+$('singleTab').onclick = () => openTab('single');
+$('guide').onclick = () => $('guideBox').showModal();
+$('metricsGuide').onclick = () => $('metricBox').showModal();
+document.querySelectorAll('[data-close]').forEach(b => b.onclick = () => b.closest('dialog').close());
+
+// 05. Dán link một bài và phân tích những bình luận công khai tải được.
+const exampleUrl = 'https://vnexpress.net/nha-o-xa-hoi-du-kien-van-duoc-ban-lai-theo-gia-thi-truong-sau-5-nam-5144920.html';
+let articleData = null, articlePage = 0, fetchingArticle = false;
+function articleNotice(message='', kind='') {
+  const notice = $('articleStatus');
+  notice.className = 'strip '+kind;
+  notice.hidden = !message;
+  notice.innerHTML = (kind === 'busy' ? '<span class="spin"></span>' : '')+esc(message);
+}
+
+async function analyzeArticle() {
+  const url = $('articleUrl').value.trim();
+  if (fetchingArticle || !url) return;
+  fetchingArticle = true;
+  const controls = ['articleUrl','exampleLink','exampleButton','fetchArticle'];
+  controls.forEach(id => $(id).disabled = true);
+  $('articleExport').hidden = $('articleResults').hidden = $('articleExample').hidden = true;
+  articleNotice('Đang kết nối với VnExpress…','busy');
+  try {
+    const form = new FormData();
+    form.set('mode','article');
+    form.set('url',url);
+    const data = await runPython(form,(done,total,phase) => {
+      const action = phase === 'fetch' ? 'Đang đọc bình luận công khai' :
+        phase === 'predict' ? 'Đang phân tích cảm xúc' : 'Đang chờ đến lượt';
+      articleNotice(action+(total ? ` · ${number(done)}/${number(total)}` : '…'),'busy');
+    });
+    articleData = data;
+    $('articleExport').href = '/export/'+data.id;
+    $('sourceLink').href = data.article.url;
+    $('sourceLink').innerHTML = esc(data.article.title)+icon('external');
+    $('articleMeta').textContent =
+      `Đã phân tích ${number(data.count)}/${number(data.article.total)} lượt bình luận và phản hồi · ${number(data.seconds)} giây`;
+    $('articleModel').innerHTML = data.models.map((m,index) =>
+      `<option value="${index}">${esc(m.name)}${m.name === data.best ? ' · Mặc định' : ''}</option>`
+    ).join('');
+    $('articleModel').value = data.models.findIndex(m=>m.name === data.best);
+    $('articleFilter').innerHTML = '<option value="">Tất cả cảm xúc</option>'+
+      data.labels.map((l,i)=>`<option value="${i}">${esc(l)}</option>`).join('');
+    $('articleSearch').value = '';
+    renderArticle();
+    articleNotice(data.warnings.join(' '));
+    $('articleResults').hidden = $('articleExport').hidden = false;
+  } catch (error) {
+    articleNotice(errorText(error),'error');
+    $('articleExample').hidden = false;
+  } finally {
+    controls.forEach(id => $(id).disabled = false);
+    fetchingArticle = false;
+  }
+}
+
+for (const button of document.querySelectorAll('.suggestion')) {
+  button.onclick = () => {
+    $('articleUrl').value = button.dataset.url;
+    analyzeArticle();
+  };
+}
+const moodIcon = i => {
+  const mouth = ['M8 17q4-5 8 0','M8 16h8','M8 15q4 5 8 0'][i];
+  return '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/>'+
+    '<path d="M8 9v1m8-1v1'+mouth+'"/></svg>';
+};
+const articleModel = () => articleData.models[Number($('articleModel').value)];
+function renderArticle() {
+  const {labels, count} = articleData;
+  const model = articleModel();
+  const counts = labels.map((_, i) => model.pred.filter(p => p === i).length);
+  $('distribution').innerHTML = counts.map((n,i) => n ?
+    `<span style="flex:${n};background:${colors[i]}"></span>` : '').join('');
+  $('articleStats').innerHTML = counts.map((n,i) => `
+    <button class="stat l${i}" data-label="${i}" aria-pressed="false" title="Lọc bình luận">
+      <span class="row">${moodIcon(i)}${esc(labels[i])}</span>
+      <span class="spread"><strong>${number(n)}</strong>${pct(n/count)}</span>
+    </button>`).join('');
+  const maximum = Math.max(...counts);
+  const leaders = labels.filter((_,i)=>counts[i]===maximum).join(' và ');
+  const summary = counts.every(n=>n===maximum)
+    ? 'Ba nhóm có số bình luận bằng nhau.'
+    : `${leaders} chiếm tỷ lệ cao nhất (${pct(maximum/count)}).`;
+  $('articleCaption').textContent = summary+
+    ' Tỷ lệ tính trên những bình luận đã tải, theo dự đoán của '+model.name+'.';
+  $('articleCaption').insertAdjacentHTML('afterbegin',icon('info'));
+  $('articleFilter').value = '';
+  articlePage = 0;
+  renderArticleList();
+}
+
+function renderArticleList() {
+  const data = articleData;
+  const model = articleModel();
+  const query = $('articleSearch').value.trim().toLowerCase();
+  const filter = $('articleFilter').value;
+  const found = [];
+  data.texts.forEach((text,i) => {
+    if (filter && model.pred[i] !== Number(filter)) return;
+    if (query && !text.toLowerCase().includes(query)) return;
+    found.push(i);
+  });
+  for (const b of $('articleStats').querySelectorAll('button')) {
+    b.setAttribute('aria-pressed',b.dataset.label === filter);
+  }
+  const start = articlePage*perPage;
+  const pages = Math.max(1,Math.ceil(found.length/perPage));
+  $('articleList').innerHTML = found.slice(start,start+perPage).map(i => `
+    <div class="articleItem"><span class="sub">${i+1}</span><p>${esc(data.texts[i])}</p>
+    ${chip(data,model.pred[i])}</div>`).join('') ||
+    '<p class="empty">Không có bình luận phù hợp với bộ lọc.</p>';
+  $('articleCount').textContent = `${number(found.length)} / ${number(data.count)} bình luận`;
+  $('articlePage').textContent = `Trang ${articlePage+1} / ${pages}`;
+  $('articlePrev').disabled = articlePage === 0;
+  $('articleNext').disabled = articlePage+1 >= pages;
+}
+$('articleForm').onsubmit = event => {
+  event.preventDefault();
+  analyzeArticle();
+};
+$('articleUrl').oninput = event => {
+  $('articleExport').hidden = $('articleResults').hidden = true;
+  $('articleExample').hidden = false;
+  articleNotice();
+  if (event.inputType === 'insertFromPaste') analyzeArticle();
+};
+$('exampleLink').onclick = $('exampleButton').onclick = () => {
+  $('articleUrl').value = exampleUrl;
+  analyzeArticle();
+};
+$('articleModel').onchange = renderArticle;
+$('articleFilter').onchange = $('articleSearch').oninput = () => {
+  articlePage = 0;
+  renderArticleList();
+};
+$('articleStats').onclick = event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const filter = $('articleFilter');
+  filter.value = filter.value === button.dataset.label ? '' : button.dataset.label;
+  articlePage = 0;
+  renderArticleList();
+};
+function moveArticle(step) {
+  articlePage += step;
+  renderArticleList();
+  $('articleComments').scrollIntoView({block:'start'});
+}
+$('articlePrev').onclick = () => moveArticle(-1);
+$('articleNext').onclick = () => moveArticle(1);
+$('articleTab').onclick = () => openTab('article');
+$('articleExport').onclick = event => downloadResults(event,'cam_xuc_bai_bao.xlsx',articleNotice);
+
+// 06. Đóng máy chủ cục bộ của bản Windows khi người dùng chọn Thoát.
+if (document.body.dataset.desktop) {
+  const desktopPost = name => fetch('/desktop/'+name,{method:'POST',headers:{'X-NLP':'1'}});
+  $('exitApp').hidden = false;
+  const periodic = setInterval(()=>desktopPost('alive').catch(()=>{}),30000);
+  $('exitApp').onclick = () => $('exitDialog').showModal();
+  $('exitNow').onclick = async () => {
+    clearInterval(periodic);
+    try {await desktopPost('exit');} catch {}
+    document.body.innerHTML = '<main id="closed"><div><h1>Đã thoát VnExpress NLP</h1>'+
+      '<p>Bạn có thể đóng thẻ này. Bấm đúp vào VnExpress NLP.exe để mở lại.</p></div></main>';
+  };
+  openTab('article');
+}
+if (location.hash === '#baibao') openTab('article');
+runBatch(null);
+
+</script>
+</body>
+</html>

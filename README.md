@@ -4,7 +4,7 @@
 
 ## 1. Giới thiệu đề tài
 
-Đề tài nghiên cứu và xây dựng hệ thống phân tích cảm xúc của người dân thông qua các bình luận trực tuyến trên báo điện tử VnExpress, tập trung vào những bài viết liên quan đến tin tức, chính sách và các vấn đề kinh tế – xã hội.
+Đề tài nghiên cứu và xây dựng hệ thống phân tích cảm xúc của người dân thông qua các bình luận trực tuyến trên báo điện tử VnExpress, tập trung vào những bài viết liên quan đến tin tức, chính sách và các vấn đề kinh tế và xã hội
 
 Thông qua việc kết hợp các kỹ thuật xử lý ngôn ngữ tự nhiên, học máy và học sâu, nhóm xây dựng hệ thống có khả năng tự động phân loại bình luận tiếng Việt thành ba nhóm cảm xúc:
 
